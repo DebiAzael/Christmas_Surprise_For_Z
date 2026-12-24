@@ -1,3 +1,4 @@
+
 // =====================================
 // ELEMENTS
 // =====================================
@@ -51,6 +52,39 @@ function showPage(index) {
     `${currentPage + 1} / ${pages.length}`;
 }
 
+
+// =====================================
+// VIDEO INTERACTION PROTECTION
+// =====================================
+
+// These elements should never trigger carousel navigation.
+
+function isVideoInteraction(target) {
+  if (!(target instanceof Element)) {
+    return false;
+  }
+
+  return Boolean(
+    target.closest(`
+      video,
+      iframe,
+      audio,
+      .video,
+      .video-container,
+      .video-wrapper,
+      .video-player,
+      .video-frame,
+      .video-box,
+      [data-carousel-ignore]
+    `)
+  );
+}
+
+
+// =====================================
+// NEXT AND PREVIOUS BUTTONS
+// =====================================
+
 nextButton.addEventListener("click", (event) => {
   event.stopPropagation();
   showPage(currentPage + 1);
@@ -61,7 +95,18 @@ prevButton.addEventListener("click", (event) => {
   showPage(currentPage - 1);
 });
 
+
+// =====================================
+// DESKTOP / GENERAL CLICK NAVIGATION
+// =====================================
+
 carousel.addEventListener("click", (event) => {
+
+  // Do not navigate when clicking a video or its wrapper.
+  if (isVideoInteraction(event.target)) {
+    return;
+  }
+
   if (
     event.target.closest(".nav") ||
     event.target.closest(".snowman") ||
@@ -79,8 +124,27 @@ carousel.addEventListener("click", (event) => {
   }
 });
 
+
+// =====================================
+// KEYBOARD NAVIGATION
+// =====================================
+
 document.addEventListener("keydown", (event) => {
   if (!carousel.classList.contains("visible")) {
+    return;
+  }
+
+  // Do not change pages while typing in an input.
+  const activeElement = document.activeElement;
+
+  if (
+    activeElement &&
+    (
+      activeElement.tagName === "INPUT" ||
+      activeElement.tagName === "TEXTAREA" ||
+      activeElement.isContentEditable
+    )
+  ) {
     return;
   }
 
@@ -93,22 +157,53 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+
+// =====================================
+// MOBILE SWIPE NAVIGATION
+// =====================================
+
 let touchStartX = 0;
 let touchStartY = 0;
+let touchStartedOnVideo = false;
 
 carousel.addEventListener("touchstart", (event) => {
+
+  const touchTarget = event.target;
+
+  // Remember if the gesture began on a video.
+  // This prevents a swipe from the video from changing pages.
+  touchStartedOnVideo = isVideoInteraction(touchTarget);
+
+  if (touchStartedOnVideo) {
+    touchStartX = 0;
+    touchStartY = 0;
+    return;
+  }
+
   touchStartX = event.changedTouches[0].screenX;
   touchStartY = event.changedTouches[0].screenY;
+
 }, { passive: true });
 
+
 carousel.addEventListener("touchend", (event) => {
+
+  // Ignore gestures that started on a video.
+  if (touchStartedOnVideo) {
+    touchStartedOnVideo = false;
+    return;
+  }
+
   const touchEndX = event.changedTouches[0].screenX;
   const touchEndY = event.changedTouches[0].screenY;
 
   const differenceX = touchStartX - touchEndX;
   const differenceY = touchStartY - touchEndY;
 
+  // Ignore small movements.
   if (Math.abs(differenceX) < 50) return;
+
+  // Ignore vertical scrolling gestures.
   if (Math.abs(differenceX) < Math.abs(differenceY)) return;
 
   if (differenceX > 0) {
@@ -116,6 +211,14 @@ carousel.addEventListener("touchend", (event) => {
   } else {
     showPage(currentPage - 1);
   }
+
+}, { passive: true });
+
+
+carousel.addEventListener("touchcancel", () => {
+  touchStartedOnVideo = false;
+  touchStartX = 0;
+  touchStartY = 0;
 }, { passive: true });
 
 
@@ -218,6 +321,11 @@ function startSnowmanMessages() {
 
   }, 2500);
 }
+
+
+// =====================================
+// SNOWMAN INTERACTION
+// =====================================
 
 snowman.addEventListener("click", (event) => {
   event.stopPropagation();
@@ -369,6 +477,7 @@ function openEnvelope() {
   }, 1050);
 }
 
+
 // The whole envelope is clickable, not just the seal.
 
 envelope.addEventListener("click", (event) => {
@@ -378,6 +487,7 @@ envelope.addEventListener("click", (event) => {
 
   openEnvelope();
 });
+
 
 // Keep keyboard accessibility for the opener.
 
