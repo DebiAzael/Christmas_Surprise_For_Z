@@ -424,6 +424,7 @@ input {
   display: none;
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background: linear-gradient(135deg, #c9e4f5, #f3faff, #b9d9ee);
 }
@@ -432,30 +433,59 @@ input {
   display: block;
 }
 
+/* =====================================
+   SCROLLABLE PAGES
+===================================== */
+
 .page {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 5;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
+  width: 100%;
+  height: 100%;
   padding: 35px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y pan-x;
+
   text-align: center;
+
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
+
   transform: translateX(55px);
-  transition: opacity 0.7s ease, transform 0.7s ease, visibility 0.7s;
+
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    visibility 0.7s;
 }
 
 .page.active {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: translateX(0);
 }
+
+/* Allow content to grow naturally */
 
 .content {
   width: 100%;
   max-width: 750px;
+  min-width: 0;
+  margin: auto;
+  padding: 30px 0;
+  flex-shrink: 0;
   animation: contentFloat 4s ease-in-out infinite;
 }
 
@@ -494,6 +524,42 @@ input {
 @keyframes contentFloat {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
+}
+
+/* =====================================
+   VIDEO AND PHOTO CONTENT
+===================================== */
+
+.page video,
+.page iframe,
+.page img {
+  max-width: 100%;
+}
+
+.page video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 75vh;
+  max-height: 75dvh;
+  object-fit: contain;
+  margin: 15px auto;
+  border-radius: 12px;
+}
+
+.page iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 15px auto;
+  border: none;
+  border-radius: 12px;
+}
+
+.page img {
+  height: auto;
+  object-fit: contain;
 }
 
 /* =====================================
@@ -538,6 +604,7 @@ input {
   color: #7898b6;
   font-size: 0.9rem;
   transform: translateX(-50%);
+  pointer-events: none;
 }
 
 /* =====================================
@@ -610,7 +677,7 @@ input {
   position: absolute;
   left: 7%;
   bottom: 24px;
-  z-index: 25;
+  z-index: 1;
   width: 110px;
   height: 165px;
   padding: 0;
@@ -641,8 +708,6 @@ input {
   35% { transform: translateY(-15px); }
   50% { transform: translateY(0); }
 }
-
-/* TOP HAT */
 
 .snowman-hat {
   position: absolute;
@@ -682,8 +747,6 @@ input {
   border-radius: 5px;
   background: #29384c;
 }
-
-/* HEAD */
 
 .snowman-head {
   position: absolute;
@@ -742,8 +805,6 @@ input {
   line-height: 10px;
 }
 
-/* BODY */
-
 .snowman-body {
   position: absolute;
   bottom: 0;
@@ -769,8 +830,6 @@ input {
 .button-two { top: 39px; }
 .button-three { top: 57px; }
 
-/* SCARF */
-
 .snowman-scarf {
   position: absolute;
   top: 80px;
@@ -793,8 +852,6 @@ input {
   background: #e99ab8;
   transform: rotate(-8deg);
 }
-
-/* ARMS */
 
 .snowman-arms {
   position: absolute;
@@ -831,13 +888,11 @@ input {
   50% { transform: rotate(-75deg); }
 }
 
-/* SPEECH BUBBLE */
-
 .snowman-speech {
   position: absolute;
   left: 50%;
   bottom: 175px;
-  z-index: 12;
+  z-index: 1;
   width: max-content;
   max-width: 240px;
   padding: 11px 15px;
@@ -880,7 +935,7 @@ input {
   position: absolute;
   left: calc(95% - 125px);
   bottom: 28px;
-  z-index: 22;
+  z-index: 1;
   width: 125px;
   height: 115px;
   padding: 0;
@@ -915,8 +970,6 @@ input {
   to { transform: translateY(-3px); }
 }
 
-/* BODY */
-
 .reindeer-body {
   position: absolute;
   top: 55px;
@@ -949,8 +1002,6 @@ input {
   background: #ad7448;
   transform: rotate(-30deg);
 }
-
-/* HEAD */
 
 .reindeer-head {
   position: absolute;
@@ -1021,8 +1072,6 @@ input {
   border-radius: 50%;
 }
 
-/* EARS */
-
 .reindeer-ear {
   position: absolute;
   top: 26px;
@@ -1042,8 +1091,6 @@ input {
   right: -5px;
   transform: rotate(35deg);
 }
-
-/* ANTLERS */
 
 .reindeer-antlers {
   position: absolute;
@@ -1101,8 +1148,6 @@ input {
   height: 14px;
   transform: rotate(-55deg);
 }
-
-/* LEGS */
 
 .reindeer-leg {
   position: absolute;
@@ -1191,7 +1236,26 @@ input {
   }
 
   .page {
-    padding: 30px 55px;
+    padding: 25px 48px 75px;
+    align-items: flex-start;
+  }
+
+  .content {
+    padding-top: 25px;
+    padding-bottom: 45px;
+  }
+
+  .content h1 {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .content h2 {
+    font-size: clamp(1.35rem, 5vw, 2rem);
+  }
+
+  .content p {
+    font-size: 1rem;
+    line-height: 1.65;
   }
 
   .nav {
@@ -1265,12 +1329,29 @@ input {
     45%, 55% { left: 3%; }
     90%, 100% { left: calc(95% - 105px); }
   }
+
+  /* Videos fit inside the mobile page width */
+
+  .page video {
+    width: 100%;
+    max-height: 65vh;
+    max-height: 65dvh;
+    object-fit: contain;
+  }
+
+  .page iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .page img {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 /* =====================================
    FINAL LAYERING FIX
-   Characters and speech bubble behind
-   all carousel page content.
 ===================================== */
 
 .carousel .snowman,
@@ -1290,8 +1371,6 @@ input {
   position: relative;
   z-index: 6;
 }
-
-/* Keep page text above decorative characters */
 
 .carousel .page .content h1,
 .carousel .page .content h2,
