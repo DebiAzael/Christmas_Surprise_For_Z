@@ -1,3 +1,4 @@
+
 /* =====================================
    GENERAL
 ===================================== */
@@ -1233,6 +1234,7 @@ input {
 
   .snowman {
     left: 5%;
+    z-index: auto;
     transform-origin: bottom left;
     animation-name: snowmanTravelMobile;
   }
@@ -1246,6 +1248,7 @@ input {
   }
 
   .snowman-character {
+    z-index: 1;
     transform: scale(0.85);
     transform-origin: bottom left;
   }
@@ -1263,6 +1266,7 @@ input {
   }
 
   .snowman-speech {
+    z-index: 30;
     max-width: 190px;
     font-size: 0.73rem;
   }
