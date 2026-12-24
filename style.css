@@ -1380,10 +1380,171 @@ input {
 }
 
 /* =====================================
+   LIGHT BLUE FROSTED GLASS MESSAGES
+   PAGE 2, PAGE 3 AND PAGE 4
+===================================== */
+
+/* Message card styling */
+
+.carousel .page:nth-of-type(2) .content > p,
+.carousel .page:nth-of-type(3) .page-three-content > p,
+.carousel .page:nth-of-type(4) .content > p {
+
+  position: relative;
+  display: block;
+
+  width: 100%;
+  max-width: 900px;
+
+  margin: 20px auto !important;
+  padding: 22px 26px !important;
+
+  /* Light icy-blue glass */
+  background: linear-gradient(
+    135deg,
+    rgba(220, 240, 255, 0.76),
+    rgba(190, 222, 245, 0.60),
+    rgba(231, 245, 255, 0.76)
+  ) !important;
+
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 22px;
+
+  box-shadow:
+    0 12px 30px rgba(81, 119, 151, 0.15),
+    0 0 18px rgba(174, 215, 245, 0.22),
+    inset 0 1px 2px rgba(255, 255, 255, 0.65);
+
+  color: #587d9e !important;
+
+  line-height: 1.7;
+  text-align: center;
+
+  /* Gentle floating movement */
+  animation: messageFloat 5s ease-in-out infinite;
+
+  /* Smooth interactive transitions */
+  transition:
+    background .4s ease,
+    box-shadow .4s ease,
+    border-color .4s ease,
+    scale .35s ease,
+    filter .4s ease;
+
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+/* Slightly different timing so cards don't move together */
+
+.carousel .page:nth-of-type(2) .content > p {
+  animation-delay: 0s;
+}
+
+.carousel .page:nth-of-type(3) .page-three-content > p {
+  animation-delay: .8s;
+}
+
+.carousel .page:nth-of-type(4) .content > p {
+  animation-delay: 1.5s;
+}
+
+/* Floating animation */
+
+@keyframes messageFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+/* Hover interaction for desktop */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .carousel .page:nth-of-type(2) .content > p:hover,
+  .carousel .page:nth-of-type(3) .page-three-content > p:hover,
+  .carousel .page:nth-of-type(4) .content > p:hover {
+
+    background: linear-gradient(
+      135deg,
+      rgba(207, 234, 255, 0.9),
+      rgba(176, 216, 247, 0.82),
+      rgba(225, 243, 255, 0.9)
+    ) !important;
+
+    border-color: rgba(255, 255, 255, 1);
+
+    box-shadow:
+      0 18px 38px rgba(73, 119, 158, 0.22),
+      0 0 28px rgba(156, 207, 245, 0.42),
+      inset 0 1px 4px rgba(255, 255, 255, 0.85);
+
+    scale: 1.015;
+
+    filter: brightness(1.025);
+  }
+}
+
+/* Tap interaction for mobile and touch devices */
+
+.carousel .page:nth-of-type(2) .content > p:active,
+.carousel .page:nth-of-type(3) .page-three-content > p:active,
+.carousel .page:nth-of-type(4) .content > p:active {
+
+  background: linear-gradient(
+    135deg,
+    rgba(190, 224, 250, 0.94),
+    rgba(165, 207, 241, 0.86),
+    rgba(214, 237, 255, 0.94)
+  ) !important;
+
+  box-shadow:
+    0 5px 16px rgba(73, 119, 158, 0.2),
+    0 0 22px rgba(156, 207, 245, 0.38),
+    inset 0 2px 5px rgba(255, 255, 255, 0.8);
+
+  scale: .985;
+}
+
+/* =====================================
+   MOBILE MESSAGE DESIGN
+===================================== */
+
+@media (max-width: 600px) {
+
+  .carousel .page:nth-of-type(2) .content > p,
+  .carousel .page:nth-of-type(3) .page-three-content > p,
+  .carousel .page:nth-of-type(4) .content > p {
+
+    padding: 17px 18px !important;
+
+    margin: 15px auto !important;
+
+    border-radius: 17px;
+
+    font-size: .95rem;
+    line-height: 1.65;
+
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+
+    animation-duration: 5.5s;
+  }
+}
+
+/* =====================================
    ACCESSIBILITY
 ===================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -1402,5 +1563,12 @@ input {
 
   .envelope-scene {
     transition: none;
+  }
+
+  .carousel .page:nth-of-type(2) .content > p,
+  .carousel .page:nth-of-type(3) .page-three-content > p,
+  .carousel .page:nth-of-type(4) .content > p {
+    animation: none !important;
+    transition: none !important;
   }
 }
