@@ -24,7 +24,6 @@ input {
 
 /* =====================================
    LETTER ENTRANCE
-   Animated, interactive Christmas letter
 ===================================== */
 
 .entrance {
@@ -605,8 +604,6 @@ input {
 
 /* =====================================
    SNOWMAN
-   Starts on the LEFT
-   Hops a short distance and pauses
 ===================================== */
 
 .snowman {
@@ -877,8 +874,6 @@ input {
 
 /* =====================================
    REINDEER
-   Starts on the RIGHT
-   Walks left, pauses, turns, walks right
 ===================================== */
 
 .reindeer {
@@ -1048,9 +1043,7 @@ input {
   transform: rotate(35deg);
 }
 
-/* =====================================
-   IMPROVED REINDEER ANTLERS
-===================================== */
+/* ANTLERS */
 
 .reindeer-antlers {
   position: absolute;
@@ -1109,9 +1102,7 @@ input {
   transform: rotate(-55deg);
 }
 
-/* =====================================
-   REINDEER LEGS
-===================================== */
+/* LEGS */
 
 .reindeer-leg {
   position: absolute;
@@ -1232,9 +1223,11 @@ input {
     right: 2px;
   }
 
+  /* SNOWMAN AND SPEECH BUBBLE BEHIND ALL PAGE CONTENT */
+
   .snowman {
     left: 5%;
-    z-index: auto;
+    z-index: 1 !important;
     transform-origin: bottom left;
     animation-name: snowmanTravelMobile;
   }
@@ -1247,10 +1240,42 @@ input {
     82%, 100% { left: 5%; }
   }
 
+  /* Keep snowman animation and appearance */
+
   .snowman-character {
+    position: absolute;
+    inset: 0;
+    display: block;
     z-index: 1;
     transform: scale(0.85);
     transform-origin: bottom left;
+    pointer-events: none;
+  }
+
+  /* Put every page and its text above the snowman */
+
+  .page {
+    z-index: 5;
+  }
+
+  .page .content {
+    position: relative;
+    z-index: 6;
+  }
+
+  .page .content h1,
+  .page .content h2,
+  .page .content p {
+    position: relative;
+    z-index: 6;
+  }
+
+  /* Speech bubble is also behind the page messages */
+
+  .snowman-speech {
+    z-index: 1 !important;
+    max-width: 190px;
+    font-size: 0.73rem;
   }
 
   .reindeer {
@@ -1263,12 +1288,6 @@ input {
     0%, 10% { left: calc(95% - 105px); }
     45%, 55% { left: 3%; }
     90%, 100% { left: calc(95% - 105px); }
-  }
-
-  .snowman-speech {
-    z-index: 30;
-    max-width: 190px;
-    font-size: 0.73rem;
   }
 }
 
