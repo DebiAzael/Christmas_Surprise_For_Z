@@ -1223,8 +1223,6 @@ input {
     right: 2px;
   }
 
-  /* SNOWMAN AND SPEECH BUBBLE BEHIND ALL PAGE CONTENT */
-
   .snowman {
     left: 5%;
     z-index: 1 !important;
@@ -1240,8 +1238,6 @@ input {
     82%, 100% { left: 5%; }
   }
 
-  /* Keep snowman animation and appearance */
-
   .snowman-character {
     position: absolute;
     inset: 0;
@@ -1251,26 +1247,6 @@ input {
     transform-origin: bottom left;
     pointer-events: none;
   }
-
-  /* Put every page and its text above the snowman */
-
-  .page {
-    z-index: 5;
-  }
-
-  .page .content {
-    position: relative;
-    z-index: 6;
-  }
-
-  .page .content h1,
-  .page .content h2,
-  .page .content p {
-    position: relative;
-    z-index: 6;
-  }
-
-  /* Speech bubble is also behind the page messages */
 
   .snowman-speech {
     z-index: 1 !important;
@@ -1289,6 +1265,39 @@ input {
     45%, 55% { left: 3%; }
     90%, 100% { left: calc(95% - 105px); }
   }
+}
+
+/* =====================================
+   FINAL LAYERING FIX
+   Characters and speech bubble behind
+   all carousel page content.
+===================================== */
+
+.carousel .snowman,
+.carousel .reindeer {
+  z-index: 1 !important;
+}
+
+.carousel .snowman-speech {
+  z-index: 1 !important;
+}
+
+.carousel .page {
+  z-index: 5;
+}
+
+.carousel .page .content {
+  position: relative;
+  z-index: 6;
+}
+
+/* Keep page text above decorative characters */
+
+.carousel .page .content h1,
+.carousel .page .content h2,
+.carousel .page .content p {
+  position: relative;
+  z-index: 6;
 }
 
 /* =====================================
